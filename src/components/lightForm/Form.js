@@ -48,18 +48,6 @@ const ContactForm = () => {
       reciver: reciver
     };
 
-    // שליחה מקבילה לוובהוק CRM - fire and forget
-    const webhookUrl = 'https://webhooks.pipely.co.il/catch-lead?client_id=af78af4c-4e31-4117-98a0-69b95765102e';
-    console.log('[webhook] sending ->', webhookUrl);
-    fetch(webhookUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: {'Content-Type': 'text/plain;charset=UTF-8'},
-      body: JSON.stringify({ name: name, phone: phone, city: city || '' })
-    })
-      .then(() => console.log('[webhook] request completed'))
-      .catch((err) => console.error('[webhook] error:', err));
-
     try {
       // Send to server
       const serverResponse = await fetch(serverUrl, {
@@ -147,6 +135,7 @@ const ContactForm = () => {
               type="checkbox"
               checked={agreed}
               onChange={() => setAgreed(!agreed)}
+              required
               style={{ marginLeft: "10px" }}
             />
             קראתי את

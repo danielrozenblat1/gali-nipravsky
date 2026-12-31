@@ -48,15 +48,6 @@ const ContactForm = () => {
       reciver: reciver
     };
 
-    // זמני: וובהוק CRM הישן, עד ש-Pipely יאשרו את הדומיין לתגית החדשה (למחוק אחרי זה כדי למנוע ליד כפול)
-    const webhookUrl = 'https://webhooks.pipely.co.il/catch-lead?client_id=af78af4c-4e31-4117-98a0-69b95765102e';
-    fetch(webhookUrl, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: {'Content-Type': 'text/plain;charset=UTF-8'},
-      body: JSON.stringify({ name: name, phone: phone, city: city || '' })
-    }).catch((err) => console.error('[webhook] error:', err));
-
     try {
       // Send to server
       const serverResponse = await fetch(serverUrl, {
